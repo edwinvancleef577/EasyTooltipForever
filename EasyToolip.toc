@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: EasyTooltip
+## Notes: World unit tooltips at the cursor with scale and fade controls. /ett
+## Notes-deDE: Einheitentooltips am Mauszeiger mit Größe und Ausblendzeit. /ett
+## Author: VanCleef
+## Version: 0.2.0-alpha
+## SavedVariablesPerCharacter: EasyToolipDB, EasyToolipProfiles
+EasyCore.lua
+Anchor.lua
+Main.lua
