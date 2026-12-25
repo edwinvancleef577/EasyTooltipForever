@@ -187,7 +187,7 @@ U.login(function()
             local function status(d)
                 return (d.enabled and positions[d.side] or "WoW").."  "..d.x.."/"..d.y.."  "..d.scale.."%  "..d.delay.." + "..d.fade.." ms"
             end
-            U.say("1.0  ·  "..status(db).."  ·  "..L("Porträts","Portraits").."  "..status(db.portrait))
+            U.say("1.2  ·  "..status(db).."  ·  "..L("Porträts","Portraits").."  "..status(db.portrait))
         else toggle() end
     end)
     SLASH_EASYTOOLIP3="/easytoolip";SLASH_EASYTOOLIP4="/easytooltip"

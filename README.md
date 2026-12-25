@@ -1,6 +1,6 @@
 ![EasyTooltip Forever](.github/social-preview.jpg)
 
-# EasyTooltip v1.0 for OctoWoW Forever
+# EasyTooltip v1.2 for OctoWoW Forever
 
 I built EasyTooltip mainly for my other two add-ons, [EasyCast](https://github.com/edwinvancleef577/EasyCastForever) and [EasyThreat](https://github.com/edwinvancleef577/EasyThreatForever). Hover an enemy to see your spell bindings and who has aggro in the same tooltip.
 
@@ -17,6 +17,8 @@ Close the client and extract the GitHub ZIP. For a new installation, rename the 
 **Updating an existing installation?** Keep your current folder name, including `easytooltip` or `EasyToolip`, and update its contents in place. Each folder name has its own character settings. Install only one copy.
 
 ## Set up
+
+Loot, item comparisons, trade and spell tooltips take priority over unit panels and fading copies. With EasyCast installed, hold its override key (**Ctrl** by default) to hide the extra unit information while keeping WoW’s own tooltips visible. Change the key under `/ec options`.
 
 - Open **/ett** or click the minimap icon. Choose **At cursor** or **WoW default**. Automatic placement flips at screen edges. You can also choose a preferred corner.
 - **World** and **Unit frames** have separate position, size, hold and fade settings. Open the portrait page directly with **/ett portrait**. Expand **Width and padding**. Use **Min. width** for more room and **Bottom padding** to leave extra space below the text. Defaults apply to the selected page. The minimap icon is shared.
@@ -47,6 +49,8 @@ For the combined view, enable **Tooltip bars** in EasyThreat and **Spell hints**
 EasyTooltip could grow into a [tooltip framework for other add-ons](#optional-integration). They can already register a line of text that players can move or hide. [Ideas are very welcome](https://github.com/edwinvancleef577/EasyTooltipForever/issues). Which add-on would you like to see here, and what should it show when you hover a unit?
 
 ## Deutsch
+
+Beute, Gegenstandsvergleiche, Handel und Zaubertooltips haben Vorrang vor den eigenen Einheitenfenstern und ausblendendem Text. Mit EasyCast kannst du die Vorrangtaste (standardmäßig **Strg**) halten, um die Zusatzinfos auszublenden. WoWs eigene Tooltips bleiben sichtbar. Die Taste lässt sich unter `/ec options` ändern.
 
 Ich habe EasyTooltip vor allem für meine beiden Add-ons EasyCast und EasyThreat entwickelt. So siehst du Zauberbelegungen und Bedrohung direkt im selben Tooltip. Auch ohne diese Add-ons kannst du Position, Größe und Ausblendzeit für Einheiten in der Welt und auf Porträts getrennt einstellen. Beim Verlassen einer Einheit kann der Text der Maus folgen und dabei verblassen. Gegenstände und Zauber behalten ihre gewohnte Position.
 

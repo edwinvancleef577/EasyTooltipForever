@@ -3,7 +3,7 @@
 local _,U=...
 local db,api,ghost,fade
 local panel,panelUnit,panelGuid,savedAlpha
-local live,oldScale,ourScale,owner
+local live,oldScale,ourScale,owner,oldAnchor
 local hooked=false
 local lastInfo,fitIn
 local function read(fn,...)
@@ -43,6 +43,37 @@ local function portraitFocus()
     local list=read(GetMouseFoci)
     local f=type(list)=="table" and list[1] or read(GetMouseFocus)
     if f and f~=WorldFrame and f~=UIParent then return unitFrame(f) end
+end
+local function overrideHeld()
+    local ec=_G.EasyCastForeverUI
+    return type(ec)=="table" and ec.version==1 and read(ec.OverrideActive) or false
+end
+-- Inspect the content even when the owner and the tooltip frame are
+-- unchanged. GetWorldCursor can describe an item as well as a unit.
+local function nativePriority()
+    if (ShoppingTooltip1 and read(ShoppingTooltip1.IsShown,ShoppingTooltip1))
+        or (ShoppingTooltip2 and read(ShoppingTooltip2.IsShown,ShoppingTooltip2)) then return true end
+    local t=GameTooltip
+    if not t then return false end
+    if read(t.IsForbidden,t) then return true end
+    if not read(t.IsShown,t) then return false end
+    local info=read(t.GetPrimaryTooltipInfo,t)
+    if not info then
+        -- A native unit tip can briefly lose its data during FadeOut.
+        if read(t.GetItem,t) or read(t.GetSpell,t) then return true end
+        local holder=read(t.GetOwner,t)
+        return holder~=nil and holder~=UIParent and not unitFrame(holder)
+    end
+    local getter=field(info,"getterName")
+    if getter=="GetWorldCursor" then
+        -- The previous world unit can linger while a loot row starts
+        -- populating its own tooltip. Allow the handoff to a unit frame.
+        local list=read(GetMouseFoci)
+        local f=type(list)=="table" and list[1] or read(GetMouseFocus)
+        if f and f~=WorldFrame and f~=UIParent and not unitFrame(f) then return true end
+    end
+    return (getter~="GetWorldCursor" and getter~="GetUnit")
+        or field(field(info,"tooltipData"),"type")~=(Enum and Enum.TooltipDataType and Enum.TooltipDataType.Unit or 2)
 end
 -- Some default frames populate GameTooltip only over the name. Use the
 -- exact unit button for the missing regions. A frame's own spell, buff,
@@ -282,13 +313,16 @@ local function release(t,restore)
     if not live or api.frame~=t then return end
     U.clearSections()
     api.frame=nil
-    local scale,last=oldScale,ourScale
-    live,oldScale,ourScale,owner=nil,nil,nil,nil
+    local scale,last,anchor=oldScale,ourScale,oldAnchor
+    live,oldScale,ourScale,owner,oldAnchor=nil,nil,nil,nil,nil
     restoreHealth();api.desired=nil;api.guid=nil;api.active=false;api.context=nil;api.unit=nil;lastInfo=nil;fitIn=nil;api.width=nil;api.spells=nil;api.inset=nil;api.below=nil
     if t.IsForbidden and t:IsForbidden() then return end
     restoreHeight(t);restoreWidth(t)
     if scale and last and math.abs(t:GetScale()-last)<.0001 then t:SetScale(scale) end
-    if restore and GameTooltip_SetDefaultAnchor then
+    if restore and t.SetAnchorType and (anchor=="ANCHOR_CURSOR" or anchor=="ANCHOR_CURSOR_RIGHT") then
+        t:ClearAllPoints()
+        t:SetAnchorType(anchor)
+    elseif restore and GameTooltip_SetDefaultAnchor then
         t:ClearAllPoints()
         GameTooltip_SetDefaultAnchor(t,UIParent)
     end
@@ -344,6 +378,7 @@ end
 -- Default world tooltips clear their handler info just before FadeOut.
 -- Never redirect an owner change, a plate, an item or a secure line.
 local function leaving(t,hidden)
+    if overrideHeld() or nativePriority() then return end
     if api.frame~=t or not live or (t.IsForbidden and t:IsForbidden()) then return end
     local portrait=api.context=="portrait"
     local settings=portrait and db.portrait or db
@@ -425,6 +460,24 @@ local function dismiss(t,allowFade,keepMasked)
         mask(t,false)
     end
 end
+local function yieldToNative(t)
+    local other=nativePriority()
+    if not other and not overrideHeld() then return false end
+    if not (fade or live or panelUnit or maskedToken or savedAlpha or supplied or attempt) then return true end
+    clear()
+    dismiss(t,false)
+    local info=read(t.GetPrimaryTooltipInfo,t)
+    local holder=read(t.GetOwner,t)
+    local own=not other and supplied and info==supplied.info and holder==supplied.root
+    supplied=nil;attempt=nil
+    -- Restore only our own unchanged world unit, never a new item in
+    -- the same frame (even when the client reuses its info table).
+    local same=not own and info==live and holder==owner and field(info,"getterName")=="GetWorldCursor"
+        and field(field(info,"tooltipData"),"type")==(Enum and Enum.TooltipDataType and Enum.TooltipDataType.Unit or 2)
+    release(t,same)
+    if own then t:Hide() end
+    return true
+end
 local function display(t)
     local unit,root=inPortrait(t)
     if unit and not panel then
@@ -462,6 +515,7 @@ local function update(dt)
         if panelUnit then release(panel,false);panel:Hide();panelUnit=nil end
         clear();return
     end
+    if yieldToNative(t) then return end
     t=display(t)
     local shown=t and t:IsShown()
     if fade then
@@ -495,7 +549,7 @@ local function update(dt)
         return
     end
     if live and (api.context~=kind or api.unit~=unit) then release(t,false) end
-    if not live then oldScale=t:GetScale() end
+    if not live then oldScale=t:GetScale();oldAnchor=read(t.GetAnchorType,t) end
     local guid=read(UnitGUID,unit)
     local first=not live or api.guid~=guid
     api.frame=t;api.guid=guid;api.context=kind;api.unit=unit;api.active=true
@@ -526,6 +580,7 @@ function U.preview(settings)
 end
 function U.anchor(settings,service)
     db,api=settings,service
+    api.NativePriority=nativePriority
     local t=GameTooltip
     if t and t.HookScript then
         t:HookScript("OnHide",function(self)
@@ -539,6 +594,7 @@ function U.anchor(settings,service)
         end)
         t:HookScript("OnShow",function(self)
             if read(self.IsForbidden,self) then return end
+            if yieldToNative(self) then return end
             local ok,unit=pcall(inPortrait,self)
             if ok and unit and panel and panel.SetUnit then
                 clear();cover(self,unit)

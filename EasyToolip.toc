@@ -3,7 +3,7 @@
 ## Notes: World and portrait tooltips at the cursor with scale and fade controls. /ett
 ## Notes-deDE: Welt- und Porträttooltips am Mauszeiger mit Größe und Ausblendzeit. /ett
 ## Author: VanCleef
-## Version: 1.0
+## Version: 1.2
 ## SavedVariablesPerCharacter: EasyToolipDB, EasyToolipProfiles
 EasyCore.lua
 Sections.lua
