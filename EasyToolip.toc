@@ -3,7 +3,7 @@
 ## Notes: Arrange and preview unit, spell, item, aura and world object tooltips. /ett
 ## Notes-deDE: Tooltips für Einheiten, Zauber, Gegenstände, Auren und Weltobjekte gestalten. /ett
 ## Author: VanCleef
-## Version: 1.12
+## Version: 1.12.1
 ## SavedVariablesPerCharacter: EasyToolipDB, EasyToolipProfiles
 EasyCore.lua
 Layout.lua

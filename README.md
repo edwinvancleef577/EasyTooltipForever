@@ -1,6 +1,6 @@
 ![EasyTooltip Forever](.github/social-preview.jpg)
 
-# EasyTooltip v1.12 for OctoWoW Forever
+# EasyTooltip v1.12.1 for OctoWoW Forever
 
 I built EasyTooltip mainly for my other two add-ons, [EasyCast](https://github.com/edwinvancleef577/EasyCastForever) and [EasyThreat](https://github.com/edwinvancleef577/EasyThreatForever). Hover an enemy to see your spell bindings and who has aggro in the same tooltip.
 

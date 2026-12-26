@@ -86,7 +86,7 @@ local function unitRows(card)
     local rows={identity=U.sampleIdentity(card),health=U.healthBar(card),mana=U.manaBar(card),cast=U.sampleCast(card)}
     local threat=CreateFrame("Frame",nil,card);rows.threat=threat;threat:SetSize(220,23)
     U.fill(threat,{.41,.2,.08})
-    U.label(threat,"Mira",7,4,91);U.small(threat,"78%   10,340",106,5,107,U.ivory,"RIGHT")
+    U.label(threat,"Mira",7,4,91);U.small(threat,"78.0%   10.3k",106,5,107,U.ivory,"RIGHT")
     return rows
 end
 local sampleText={questie=L("[21] Wolfsjagd\n   2/5 Wölfe","[21] Wolf hunt\n   2/5 Wolves"),party="Mira   3/8\nRyn   6/8",rank=L("Selten","Rare"),quest=L("Aktive Quest","Active quest"),

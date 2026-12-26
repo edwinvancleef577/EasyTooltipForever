@@ -107,7 +107,7 @@ U.login(function()
             end
             local label={custom=L("eigene Leiste","custom"),display=L("WoW-Werte","client display"),
                 native=L("WoW-Leiste","native"),fallback=L("WoW-Ersatz","native fallback"),hidden=L("aus","hidden")}
-            U.say("1.12  ·  "..status(U.settings("world")).."  ·  "..L("Porträts","Portraits").."  "..status(db.portrait)
+            U.say("1.12.1  ·  "..status(U.settings("world")).."  ·  "..L("Porträts","Portraits").."  "..status(db.portrait)
                 .."  ·  "..L("Letzte LP-Anzeige","Last health bar").." "..(label[api.lastHealth] or "-"))
         else toggle() end
     end)
