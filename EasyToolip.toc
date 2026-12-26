@@ -1,11 +1,21 @@
 ## Interface: 16001
 ## Title: EasyTooltip
-## Notes: World and portrait tooltips at the cursor with scale and fade controls. /ett
-## Notes-deDE: Welt- und Porträttooltips am Mauszeiger mit Größe und Ausblendzeit. /ett
+## Notes: Arrange and preview unit, spell, item, aura and world object tooltips. /ett
+## Notes-deDE: Tooltips für Einheiten, Zauber, Gegenstände, Auren und Weltobjekte gestalten. /ett
 ## Author: VanCleef
-## Version: 1.2
+## Version: 1.12
 ## SavedVariablesPerCharacter: EasyToolipDB, EasyToolipProfiles
 EasyCore.lua
+Layout.lua
+Widgets.lua
+Elements.lua
+Transfer.lua
+Sources.lua
+Identity.lua
 Sections.lua
 Anchor.lua
+Content.lua
+Preview.lua
+Editor.lua
+Menu.lua
 Main.lua
